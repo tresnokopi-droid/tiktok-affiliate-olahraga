@@ -1,0 +1,42 @@
+{
+  "content_id": "OLR-001",
+  "duration_sec": 25,
+  "story": {
+    "activity": "Lari Pagi & Outdoor",
+    "hook": "Takut pakai lengan panjang pas lari karena kebayang gerah?",
+    "bridge": "Duraking Lightweight Basic Sport diklaim pakai DK Dry tech & anti-bakteri."
+  },
+  "product": {
+    "name": "Duraking Jersey Olahraga Wanita Lengan Panjang Lightweight Basic Sport",
+    "price_verified": "Rp104.239",
+    "specs_short": [
+      "DK Dry tech & anti-bakteri",
+      "7 ukuran (2XS sampai XXL)",
+      "83% pembeli bilang fits true to size"
+    ],
+    "detail_highlight": "Ringan & cepat kering untuk lari pagi (4.9/5 dari 1.5K ulasan)",
+    "honest_flaw": "Dari ulasan 3★: bahan agak tipis & sedikit nerawang (Black Beauty & Fossil)."
+  },
+  "carousel": [
+    {
+      "file": "f1.png",
+      "headline": "Takut pakai jersey lengan panjang pas lari karena gerah?",
+      "callouts": ["Cek bahan sebelum checkout jersey lari"]
+    },
+    {
+      "file": "f2.png",
+      "headline": "Yang tipis itu adem, tapi ada catatannya",
+      "callouts": ["Diklaim ringan dengan DK Dry tech", "Dilengkapi teknologi anti-bakteri"]
+    },
+    {
+      "file": "f4.png",
+      "headline": "Fakta ulasan pembeli (4.9/5 dari 1.5K)",
+      "callouts": ["83% pembeli bilang fits true to size", "Ulasan 3★: bahan agak tipis & nerawang"]
+    },
+    {
+      "file": "f3.png",
+      "headline": "Cocok buat lari pagi / outdoor ringan",
+      "callouts": ["Pertimbangkan inner kalau risih nerawang", "Promo Rp104.239 (-46% dari Rp191.700)", "Cek detail ukuran di keranjang kuning"]
+    }
+  ]
+}
