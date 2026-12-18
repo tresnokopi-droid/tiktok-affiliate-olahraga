@@ -1,0 +1,52 @@
+name: Render Visual with HyperFrames (4 PNG + 2 MP4 = 25s)
+
+on:
+  push:
+    paths:
+      - 'aset/03-aset-mentah/**'
+      - 'data/fakta/*.json'
+  workflow_dispatch:
+    inputs:
+      content_id:
+        description: 'ID Konten (contoh: OLR-001)'
+        required: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Playwright & Chromium (Headless Chrome)
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium --with-deps
+
+      - name: Detect Content ID
+        id: meta
+        run: |
+          if [ -n "${{ github.event.inputs.content_id }}" ]; then
+            echo "id=${{ github.event.inputs.content_id }}" >> $GITHUB_OUTPUT
+          else
+            CHANGED=$(git diff --name-only HEAD~1 HEAD | grep '^aset/03-aset-mentah/' | head -n 1 | cut -d'/' -f3)
+            echo "id=${CHANGED:-OLR-001}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Jalankan Render HyperFrames (4 PNG 3:4 & Video MP4 25s 9:16)
+        run: node scripts/render.mjs "${{ steps.meta.outputs.id }}"
+
+      - name: Upload Hasil Render Final (Siap Posting TikTok)
+        uses: actions/upload-artifact@v4
+        with:
+          name: output-${{ steps.meta.outputs.id }}
+          path: dist/${{ steps.meta.outputs.id }}/
